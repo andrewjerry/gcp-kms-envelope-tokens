@@ -51,7 +51,7 @@
     "quickstart": "node examples/quickstart.mjs"
   },
   "devDependencies": {
-    "@types/node": "^22.15.0",
+    "@types/node": "^25.9.13",
     "typescript": "^5.8.3",
     "vitest": "^5.1.2"
   }
