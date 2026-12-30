@@ -1,0 +1,58 @@
+{
+  "name": "gcp-kms-envelope-tokens",
+  "version": "0.0.0",
+  "description": "Zero-dependency GCP Cloud KMS REST v1 envelope encryption for Node.js with DEK buffer zeroization.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./static": {
+      "types": "./dist/static.d.ts",
+      "default": "./dist/static.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andrewjerry/gcp-kms-envelope-tokens.git"
+  },
+  "homepage": "https://github.com/andrewjerry/gcp-kms-envelope-tokens#readme",
+  "bugs": {
+    "url": "https://github.com/andrewjerry/gcp-kms-envelope-tokens/issues"
+  },
+  "keywords": [
+    "gcp",
+    "cloud-kms",
+    "envelope-encryption",
+    "aes-256-gcm",
+    "dek",
+    "zeroization",
+    "security",
+    "zero-dependency"
+  ],
+  "scripts": {
+    "lint": "node scripts/lint.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "quickstart": "node examples/quickstart.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}
