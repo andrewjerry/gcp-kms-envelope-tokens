@@ -1,6 +1,6 @@
 {
   "name": "gcp-kms-envelope-tokens",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Zero-dependency GCP Cloud KMS REST v1 envelope encryption for Node.js with DEK buffer zeroization.",
   "license": "Apache-2.0",
   "type": "module",
