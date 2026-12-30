@@ -380,4 +380,53 @@ describe("decryptTokenAny", () => {
     expect(plaintext).toBe("new-secret");
     expect(kms.calls).toHaveLength(2);
   });
+
+  it("sets redirect: error on Cloud KMS encrypt and decrypt requests", async () => {
+    const kms = makeMockKms();
+    const packed = await encryptTokenKms("redirect-check", KMS_KEY_NAME, getToken, {
+      fetchFn: kms.fetchFn,
+    });
+    await decryptTokenKms(packed, KMS_KEY_NAME, getToken, {
+      fetchFn: kms.fetchFn,
+    });
+    expect(kms.calls[0]?.init.redirect).toBe("error");
+    expect(kms.calls[1]?.init.redirect).toBe("error");
+  });
+
+  it("propagates top-level aad to legacyKey and rejects conflicting AAD", async () => {
+    const legacyKey = Buffer.alloc(32, 0xcd).toString("hex");
+    const legacyToken = encryptTokenStatic("legacy-aad-secret", {
+      key: legacyKey,
+      aad: "tenant:one",
+    });
+    const kms = makeMockKms();
+
+    // Propagates top-level aad when legacyKey is a raw hex string.
+    expect(
+      await decryptTokenAny(legacyToken, KMS_KEY_NAME, getToken, {
+        legacyKey,
+        aad: "tenant:one",
+        fetchFn: kms.fetchFn,
+      }),
+    ).toBe("legacy-aad-secret");
+
+    // Propagates top-level aad when legacyKey is an options object without aad.
+    expect(
+      await decryptTokenAny(legacyToken, KMS_KEY_NAME, getToken, {
+        legacyKey: { key: legacyKey },
+        aad: "tenant:one",
+        fetchFn: kms.fetchFn,
+      }),
+    ).toBe("legacy-aad-secret");
+
+    // Rejects conflicting AAD between options.aad and options.legacyKey.aad.
+    await expect(
+      decryptTokenAny(legacyToken, KMS_KEY_NAME, getToken, {
+        legacyKey: { key: legacyKey, aad: "tenant:two" },
+        aad: "tenant:one",
+        fetchFn: kms.fetchFn,
+      }),
+    ).rejects.toThrow(/Conflicting AAD/);
+    expect(kms.calls).toHaveLength(0);
+  });
 });

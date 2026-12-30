@@ -244,7 +244,28 @@ export async function decryptTokenAny(
         "Legacy static token encountered, but no legacyKey option was provided",
       );
     }
-    return decryptTokenStatic(packed, options.legacyKey);
+    const legacyKey = options.legacyKey;
+    let effectiveLegacyKey: StaticKeyInput = legacyKey;
+    if (options.aad !== undefined) {
+      if (
+        typeof legacyKey === "object" &&
+        legacyKey !== null &&
+        !(legacyKey instanceof Uint8Array)
+      ) {
+        if (legacyKey.aad !== undefined) {
+          const topAad = normalizeAad(options.aad)!;
+          const legacyAad = normalizeAad(legacyKey.aad)!;
+          if (!topAad.equals(legacyAad)) {
+            throw new Error("Conflicting AAD: options.aad does not match options.legacyKey.aad");
+          }
+        } else {
+          effectiveLegacyKey = { ...legacyKey, aad: options.aad };
+        }
+      } else {
+        effectiveLegacyKey = { key: legacyKey, aad: options.aad };
+      }
+    }
+    return decryptTokenStatic(packed, effectiveLegacyKey);
   }
 
   return decryptTokenKms(packed, kmsKeyName, getToken, options);
@@ -275,6 +296,7 @@ async function kmsEncryptDek(
       "Content-Type": "application/json",
     },
     body: JSON.stringify(payload),
+    redirect: "error",
     signal: AbortSignal.timeout(timeoutMs),
   });
 
@@ -313,6 +335,7 @@ async function kmsDecryptDek(
       "Content-Type": "application/json",
     },
     body: JSON.stringify(payload),
+    redirect: "error",
     signal: AbortSignal.timeout(timeoutMs),
   });
 
