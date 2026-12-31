@@ -1,7 +1,7 @@
 # gcp-kms-envelope-tokens
 
 [![CI](https://github.com/andrewjerry/gcp-kms-envelope-tokens/actions/workflows/ci.yml/badge.svg)](https://github.com/andrewjerry/gcp-kms-envelope-tokens/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/andrewjerry/gcp-kms-envelope-tokens)](https://github.com/andrewjerry/gcp-kms-envelope-tokens/releases)
+[![npm](https://img.shields.io/npm/v/gcp-kms-envelope-tokens)](https://www.npmjs.com/package/gcp-kms-envelope-tokens)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Node 22+](https://img.shields.io/badge/node-22%2B-339933.svg)](package.json)
 
